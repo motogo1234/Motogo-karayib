@@ -4,108 +4,70 @@ HTML
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MotoGo-Karayib</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#17251d}
-header{background:#10291d;color:white;padding:22px 16px;text-align:center}
-.logo{font-size:27px;font-weight:bold;color:#57e58b}
-header p{margin:8px 0 0}
-main{max-width:650px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 15px #00000010}
-h2{color:#176d3c;margin-top:0}
-label{display:block;font-weight:bold;margin:14px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid #ccd8d0;border-radius:9px;font-size:16px;background:white}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:#159447;color:white;font-size:17px;font-weight:bold;margin-top:18px}
-button:active{opacity:.8}
-.small{color:#68756d;font-size:13px;text-align:center}
-footer{text-align:center;padding:25px;color:#65736a}
+body{margin:0;font-family:Arial,sans-serif;background:#07110d;color:#fff}
+header{background:#10291d;padding:22px;text-align:center;border-bottom:3px solid #39c66b}
+h1{color:#55df83;margin:5px}
+main{max-width:650px;margin:auto;padding:16px}
+.card{background:#13251c;padding:18px;border-radius:14px;margin:16px 0}
+h2{color:#55df83}
+label{display:block;margin-top:12px}
+input,select{width:100%;padding:13px;margin-top:6px;border-radius:8px;border:1px solid #577362;font-size:16px}
+button{width:100%;padding:14px;margin-top:14px;border:0;border-radius:8px;background:#32bd65;color:#07110d;font-weight:bold;font-size:16px}
+button.secondary{background:#263c30;color:white}
+.small{color:#c4d2c9;font-size:13px}
+.driver{border-bottom:1px solid #52675a;padding:12px 0}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">🏍️ MotoGo-Karayib</div>
+<h1>🏍️ MotoGo-Karayib</h1>
 <p>Deplase fasil, deplase vit!</p>
 </header>
-
 <main>
 <section class="card">
-<h2>Byenveni sou MotoGo!</h2>
-<p>Chwazi peyi ou ak lang ou pou kòmanse.</p>
-
+<h2>Byenveni!</h2>
+<p>Yon sèl platfòm pou Karayib la.</p>
 <label>Lang / Language</label>
 <select id="language">
-<option>Kreyòl</option>
+<option>Kreyòl Ayisyen</option>
 <option>Français</option>
 <option>English</option>
 <option>Español</option>
 </select>
-
-<label>Peyi ou</label>
+<label>Chwazi peyi ou</label>
 <select id="country">
-<option value="">Chwazi peyi</option>
 <option>Ayiti</option>
 <option>Repiblik Dominikèn</option>
 <option>Jamayik</option>
-<option>Kiba</option>
-<option>Bahamas</option>
 <option>Barbad</option>
 <option>Trinidad ak Tobago</option>
-<option>Sent Lisi</option>
-<option>Gwadloup</option>
-<option>Matinik</option>
-<option>Antigwa ak Babouda</option>
-<option>Dominik</option>
-<option>Grenad</option>
-<option>Sent Vensan ak Grenadin</option>
-<option>Sent Kits ak Nevis</option>
-<option>Beliz</option>
-<option>Giyàn</option>
-<option>Sirinam</option>
-<option>Puerto Rico</option>
+<option>Bahamas</option>
+<option>Lòt peyi Karayib</option>
 </select>
 </section>
 
 <section class="card">
-<h2>🚕 Mwen se kliyan</h2>
-<p>Ranpli enfòmasyon yo pou mande yon motosiklèt.</p>
-
-<label>Non ou</label>
-<input id="client" placeholder="Antre non ou">
-
-<label>Kote ou ye?</label>
-<input id="from" placeholder="Kote pou chofè a vin pran ou">
-
-<label>Kote ou prale?</label>
-<input id="to" placeholder="Antre destinasyon ou">
-
-<button onclick="book()">Mande yon motosiklèt</button>
-<p class="small" id="bookingResult"></p>
-</section>
-
-<section class="card">
-<h2>🏍️ Mwen se chofè</h2>
-<p>Enskri pou vin yon chofè MotoGo-Karayib.</p>
-
-<label>Non chofè a</label>
-<input id="driver" placeholder="Non konplè">
-
-<label>Nimewo telefòn</label>
-<input id="phone" placeholder="Nimewo telefòn">
-
-<label>Adrès imèl</label>
-<input id="email" type="email" placeholder="Adrès imèl ou">
-
-<label>Modpas</label>
-<input id="password" type="password" placeholder="Kreye yon modpas" minlength="8">
+<h2>Enskripsyon chofè</h2>
+<form id="driverForm">
+<label>Non konplè</label>
+<input id="name" required>
+<label>Telefòn</label>
+<input id="phone" type="tel" required>
+<label>Imèl</label>
+<input id="email" type="email" required>
+<label>Modpas (omwen 8 karaktè)</label>
+<input id="password" type="password" minlength="8" required>
 <label>Nimewo pyès idantite</label>
-<input id="identity" placeholder="Nimewo pyès idantite">
-
-<label>Nimewo plak motosiklèt</label>
-<input id="plate" placeholder="Nimewo plak motosiklèt">
-<label>Peyi ou travay</label>
-<select id="driverCountry">
+<input id="identity" required>
+<label>Plak motosiklèt</label>
+<input id="plate" required>
+<label>Peyi</label>
+<select id="driverCountry" required>
+<option value="">Chwazi peyi</option>
 <option>Ayiti</option>
 <option>Repiblik Dominikèn</option>
 <option>Jamayik</option>
@@ -113,134 +75,144 @@ footer{text-align:center;padding:25px;color:#65736a}
 <option>Trinidad ak Tobago</option>
 <option>Lòt peyi Karayib</option>
 </select>
+<p class="small">Pou tès sèlman: pa antre vrè nimewo pyès idantite jiskaske pwoteksyon done yo fin mete an plas.</p>
+<button type="submit">Voye demann enskripsyon</button>
+</form>
+<p id="driverMessage"></p>
+</section>
 
-<button onclick="register()">Enskri kòm chofè</button>
-<p class="small" id="driverResult"></p>
+<section class="card">
+<h2>Administrasyon MotoGo-Karayib</h2>
+<label>Imèl administratè</label>
+<input id="adminEmail" type="email">
+<label>Modpas</label>
+<input id="adminPassword" type="password">
+<button id="adminLogin">Konekte kòm pwopriyetè</button>
+<button id="adminLogout" class="secondary" style="display:none">Dekonekte</button>
+<p id="adminMessage"></p>
+<div id="driverList"></div>
 </section>
 </main>
 
-<footer>
-© 2026 MotoGo-Karayib<br>
-Yon sèl platfòm pou Karayib la 🌍
-</footer>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,doc,setDoc,collection,getDocs,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-<script>
+const firebaseConfig={
+apiKey:"AIzaSyAcHiiraEPxXRSPLt-XFySQMwvYSonXpEs",
+authDomain:"motogo-karayib.firebaseapp.com",
+projectId:"motogo-karayib",
+storageBucket:"motogo-karayib.firebasestorage.app",
+messagingSenderId:"326903725631",
+appId:"1:326903725631:web:f624f37e95f1de6a1b428a"
+};
 
-function book(){
-  let n=document.getElementById('client').value;
-  let f=document.getElementById('from').value;
-  let t=document.getElementById('to').value;
-  let c=document.getElementById('country').value;
+const OWNER_UID="IWF0fc2CXPUztieTKaMQc8vIA9t1";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-  if(!n || !f || !t || !c){
-    alert("Tanpri ranpli tout enfòmasyon yo.");
-    return;
-  }
+const byId=id=>document.getElementById(id);
 
-  let message = "Bonjou MotoGo-Karayib! Mwen se " + n +
-    ". Peyi: " + c +
-    ". Kote mwen ye: " + f +
-    ". Destinasyon: " + t +
-    ". Mwen ta renmen mande yon motosiklèt.";
+byId("driverForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const message=byId("driverMessage");
+message.textContent="Tanpri tann...";
+const name=byId("name").value.trim();
+const phone=byId("phone").value.trim();
+const email=byId("email").value.trim();
+const password=byId("password").value;
+const identity=byId("identity").value.trim();
+const plate=byId("plate").value.trim();
+const country=byId("driverCountry").value;
 
-  window.location.href = "https://wa.me/50939956449?text=" + encodeURIComponent(message);
+try{
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await setDoc(doc(db,"drivers",result.user.uid),{
+uid:result.user.uid,
+name,phone,email,identity,plate,country,
+status:"pending",
+createdAt:serverTimestamp()
+});
+message.textContent="Enskripsyon reyisi! Demann ou ap tann validasyon.";
+e.target.reset();
+}catch(error){
+message.textContent="Erè: "+error.message;
 }
+});
 
+byId("adminLogin").addEventListener("click",async()=>{
+const message=byId("adminMessage");
+message.textContent="Koneksyon an ap fèt...";
+try{
+const result=await signInWithEmailAndPassword(
+auth,
+byId("adminEmail").value.trim(),
+byId("adminPassword").value
+);
+if(result.user.uid!==OWNER_UID){
+await signOut(auth);
+throw new Error("Kont sa a pa gen aksè Super Admin.");
+}
+message.textContent="Byenveni, pwopriyetè!";
+byId("adminLogout").style.display="block";
+await loadDrivers();
+}catch(error){
+message.textContent="Erè koneksyon: "+error.message;
+}
+});
 
-function register(){
-let n=document.getElementById('driver').value.trim();
-let p=document.getElementById('phone').value.trim();
-let id=document.getElementById('identity').value.trim();
-let plate=document.getElementById('plate').value.trim();
-let c=document.getElementById('driverCountry').value;
-
-if(!n||!p||!id||!plate){
-alert("Tanpri ranpli tout enfòmasyon yo.");
+async function loadDrivers(){
+const list=byId("driverList");
+list.innerHTML="<h2>Demann chofè yo</h2>";
+try{
+const snapshot=await getDocs(collection(db,"drivers"));
+if(snapshot.empty){
+list.innerHTML+="<p>Pa gen demann chofè pou kounye a.</p>";
 return;
 }
-
-let message="Nouvo demann enskripsyon MotoGo-Karayib"+
-"\nNon: "+n+
-"\nTelefòn: "+p+
-"\nPyès idantite: "+id+
-"\nPlak motosiklèt: "+plate+
-"\nPeyi: "+c;
-
-window.location.href="https://wa.me/50939956449?text="+encodeURIComponent(message);
+snapshot.forEach(item=>{
+const d=item.data();
+const div=document.createElement("div");
+div.className="driver";
+const title=document.createElement("strong");
+title.textContent=d.name||"Chofè";
+const details=document.createElement("p");
+details.textContent="Telefòn: "+(d.phone||"")+" | Peyi: "+(d.country||"")+" | Estati: "+(d.status||"");
+div.append(title,details);
+if(d.status==="pending"){
+const approve=document.createElement("button");
+approve.textContent="Apwouve chofè";
+approve.onclick=()=>changeStatus(item.id,"approved");
+const reject=document.createElement("button");
+reject.className="secondary";
+reject.textContent="Refize demann";
+reject.onclick=()=>changeStatus(item.id,"rejected");
+div.append(approve,reject);
 }
-</script>
+list.append(div);
+});
+}catch(error){
+list.innerHTML+="<p>Erè: "+error.message+"</p>";
+}
+}
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+async function changeStatus(id,status){
+try{
+await updateDoc(doc(db,"drivers",id),{status});
+await loadDrivers();
+}catch(error){
+byId("adminMessage").textContent="Erè: "+error.message;
+}
+}
 
-import {
-  getAuth,
-  createUserWithEmailAndPassword
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  setDoc,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAcHiiraEPxXRSPLt-XFySQMwvYSonXpEs",
-  authDomain: "motogo-karayib.firebaseapp.com",
-  projectId: "motogo-karayib",
-  storageBucket: "motogo-karayib.firebasestorage.app",
-  messagingSenderId: "326903725631",
-  appId: "1:326903725631:web:f624f37e95f1de6a1b428a"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-window.register = async function() {
-  const n = document.getElementById('driver').value.trim();
-  const p = document.getElementById('phone').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  const id = document.getElementById('identity').value.trim();
-  const plate = document.getElementById('plate').value.trim();
-  const c = document.getElementById('driverCountry').value;
-
-  if (!n || !p || !email || !password || !id || !plate || !c) {
-    alert("Tanpri ranpli tout enfòmasyon yo.");
-    return;
-  }
-
-  if (password.length < 8) {
-    alert("Modpas la dwe gen omwen 8 karaktè.");
-    return;
-  }
-
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth, email, password
-    );
-
-    await setDoc(doc(db, "drivers", result.user.uid), {
-      uid: result.user.uid,
-      name: n,
-      phone: p,
-      email: email,
-      identity: id,
-      plate: plate,
-      country: c,
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
-
-    alert("Enskripsyon an reyisi! Demann ou ap tann validasyon.");
-  } catch (error) {
-    alert("Erè enskripsyon: " + error.message);
-  }
-};
-
-console.log("Firebase MotoGo-Karayib konekte!");
+byId("adminLogout").addEventListener("click",async()=>{
+await signOut(auth);
+byId("driverList").innerHTML="";
+byId("adminMessage").textContent="Ou dekonekte.";
+byId("adminLogout").style.display="none";
+});
 </script>
 </body>
 </html>
