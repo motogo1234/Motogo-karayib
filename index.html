@@ -93,7 +93,28 @@ button.secondary{background:#263c30;color:white}
 <div id="driverList"></div>
 </section>
 </main>
+<section class="card">
+<h2>Espas Chofè MotoGo-Karayib</h2>
 
+<form id="driverLoginForm">
+<label>Imèl chofè</label>
+<input id="driverLoginEmail" type="email" required>
+
+<label>Modpas</label>
+<input id="driverLoginPassword" type="password" required>
+
+<button type="submit">Konekte kòm chofè</button>
+</form>
+
+<div id="driverArea" style="display:none">
+<h3>Byenveni chofè!</h3>
+<p id="driverStatus"></p>
+<button id="availabilityButton">Mwen disponib</button>
+<button id="driverLogout" class="secondary">Dekonekte</button>
+</div>
+
+<p id="driverLoginMessage"></p>
+</section>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
