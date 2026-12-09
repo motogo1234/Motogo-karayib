@@ -164,7 +164,29 @@ message.textContent="Erè: "+error.message;
 }
 });
 
-byId("adminLogin").addEventListener("click",async()=>{
+byId("driverLoginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const message=byId("driverLoginMessage");
+message.textContent="Koneksyon an ap fèt...";
+try{
+const result=await signInWithEmailAndPassword(
+auth,
+byId("driverLoginEmail").value.trim(),
+byId("driverLoginPassword").value
+);
+const snap=await getDoc(doc(db,"drivers",result.user.uid));
+if(!snap.exists()) throw new Error("Dosye chofè a pa jwenn.");
+const d=snap.data();
+byId("driverArea").style.display="block";
+byId("driverStatus").textContent=
+d.status==="approved"?"Kont ou apwouve!":
+d.status==="rejected"?"Demann ou pa apwouve.":
+"Dosye ou sou atant validasyon.";
+message.textContent="";
+}catch(error){
+message.textContent="Erè: "+error.message;
+}
+});byId("adminLogin").addEventListener("click",async()=>{
 const message=byId("adminMessage");
 message.textContent="Koneksyon an ap fèt...";
 try{
