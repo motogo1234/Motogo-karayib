@@ -201,7 +201,8 @@ div.className="driver";
 const title=document.createElement("strong");
 title.textContent=d.name||"Chofè";
 const details=document.createElement("p");
-details.textContent="Telefòn: "+(d.phone||"")+" | Peyi: "+(d.country||"")+" | Estati: "+(d.status||"");
+JavaScript
+details.textContent="Imèl: "+(d.email||"Pa gen imèl")+" | Telefòn: "+(d.phone||"")+" | Peyi: "+(d.country||"")+" | Estati: "+(d.status||"");
 div.append(title,details);
 if(d.status==="pending"){
 const approve=document.createElement("button");
